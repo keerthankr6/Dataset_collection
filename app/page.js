@@ -26,6 +26,9 @@ export default function Home() {
   const hold = useRef(0), lastShot = useRef(0), lastT = useRef(-1), prev = useRef(null), uploads = useRef([]);
   const recognitionRef = useRef(null);
 
+  const idx = thumbs.length;
+  const cur = SEQUENCE[Math.min(idx, IMAGES_PER_STUDENT - 1)];
+
   const speak = (text) => {
     if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
@@ -285,9 +288,6 @@ export default function Home() {
       setVoiceListening(false);
     }
   };
-
-  const idx = thumbs.length;
-  const cur = SEQUENCE[Math.min(idx, IMAGES_PER_STUDENT - 1)];
 
   const stageNames = { form: "Profile", camera: "Camera", review: "Review", uploading: "Upload", done: "Complete" };
   const steps = ["Profile", "Camera", "Review", "Upload", "Complete"];
